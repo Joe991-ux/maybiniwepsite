@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin | FAVELA STORE</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--l:rgba(255,255,255,.12);--m:#8b8b92}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:#000;color:#f4f4f5;font:15px/1.5 Manrope,system-ui,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h2,h3,b,.bt{font-family:Archivo,system-ui,sans-serif}
+.card{background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid var(--l);border-radius:20px;padding:20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+label{display:block;font-size:11px;letter-spacing:.1em;color:var(--m);margin:14px 0 6px;text-transform:uppercase}
+input,select,textarea{width:100%;background:#0a0a0a;border:1px solid var(--l);border-radius:12px;padding:12px 14px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#fff}
+textarea{min-height:80px;resize:vertical}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:99px;font-weight:700;font-size:12px;letter-spacing:.12em;border:1px solid rgba(255,255,255,.24);background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.04));transition:.25s;text-decoration:none;color:inherit}
+.bt:hover{border-color:#fff}
+.bt.p{background:linear-gradient(180deg,#fff,#c9cacc);color:#000;border-color:#fff}
+.bt.d{color:#ff8c8c;border-color:rgba(255,140,140,.4)}
+.bt.w{width:100%;margin-top:10px}
+#lock{min-height:100vh;display:grid;place-items:center;padding:20px}
+#lock .card{width:min(380px,100%)}
+#lock h2{font-size:24px;letter-spacing:.06em}
+.err{color:#ff8c8c;font-size:13px;min-height:20px;margin-top:10px}
+.tb{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-bottom:1px solid var(--l);position:sticky;top:0;background:rgba(0,0,0,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);z-index:5}
+.br{font:800 15px Archivo;letter-spacing:.2em}.br span{color:var(--m)}
+.tr{display:flex;gap:8px}
+main{padding:16px 16px 110px;max-width:860px;margin:auto}
+.sg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:18px}
+.st{padding:16px}
+.st small{display:block;color:var(--m);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.st b{font:800 24px Archivo}
+.st.w{grid-column:1/-1}
+.ch{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+.chip{flex:none;padding:8px 16px;border-radius:99px;border:1px solid var(--l);background:none;font-size:13px;color:var(--m);white-space:nowrap}
+.chip.on{background:#fff;color:#000;border-color:#fff}
+#q{margin-bottom:14px}
+.it{border:1px solid var(--l);border-radius:18px;background:rgba(255,255,255,.03);padding:16px;margin-bottom:12px}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.top b{display:block;word-break:break-word}
+.sub{color:var(--m);font-size:13px;word-break:break-word}
+.pr{font:800 16px Archivo;white-space:nowrap}
+.nt{margin-top:8px;font-size:14px;color:#cfcfd2;white-space:pre-line;word-break:break-word}
+.sts{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.sb{padding:7px 12px;border-radius:99px;border:1px solid var(--l);background:none;font:700 10px Archivo;letter-spacing:.1em;color:var(--m)}
+.sb.on{background:#fff;color:#000;border-color:#fff}
+.sb.on.x{background:transparent;color:#ff8c8c;border-color:#ff8c8c}
+.ac{display:flex;gap:8px;margin-top:12px}
+.ac .bt{padding:8px 16px;font-size:11px}
+.em{text-align:center;padding:50px 20px;color:var(--m);border:1px dashed var(--l);border-radius:18px}
+.fab{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;z-index:10;padding:15px 30px;box-shadow:0 10px 40px rgba(255,255,255,.2)}
+.md{position:fixed;inset:0;background:rgba(0,0,0,.74);backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px;z-index:50;overflow:auto}
+.mb{width:min(480px,100%);max-height:92vh;overflow:auto;background:#0b0b0b}
+.mb h3{font-size:19px;letter-spacing:.04em}
+.ar{display:flex;gap:10px;justify-content:flex-end;margin-top:22px;flex-wrap:wrap}
+#ts{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:60;display:grid;gap:8px;width:max-content;max-width:92vw}
+.to{padding:12px 20px;border-radius:99px;background:#fff;color:#000;font-weight:600;font-size:14px;animation:ti .3s ease}
+.to.er{background:#ff8c8c}
+@keyframes ti{from{opacity:0;transform:translateY(10px)}}
+.mg{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.mc{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:150px;padding:20px 18px;border-radius:20px;border:1px solid var(--l);background:linear-gradient(145deg,rgba(255,255,255,.1),rgba(255,255,255,.025));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);text-align:left;transition:.25s}
+.mc svg{width:28px;height:28px;margin-bottom:auto}
+.mc b{font:800 15px Archivo;letter-spacing:.08em}
+.mc small{color:var(--m);font-size:12px}
+.mc:hover{border-color:#fff;transform:translateY(-3px)}
+.pt{font:800 22px Archivo;letter-spacing:.04em;margin-bottom:16px}
+@media(min-width:700px){.mg{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:700px){.sg{grid-template-columns:repeat(4,1fr)}.st.w{grid-column:auto}}
+</style>
+</head>
+<body>
+<div id="lock" hidden>
+ <form id="lf" class="card">
+  <h2>FAVELA ADMIN</h2>
+  <label for="lp">Masukkan PIN</label>
+  <input id="lp" type="password" inputmode="numeric" autocomplete="off" required>
+  <div class="err" id="le" role="alert"></div>
+  <button class="bt p w">BUKA</button>
+  <p style="color:var(--m);font-size:12px;margin-top:14px">Lupa PIN? Hapus data situs ini di pengaturan browser, lalu pulihkan dari backup.</p>
+ </form>
+</div>
+
+<div id="app" hidden>
+ <header class="tb">
+  <span class="br">FAVELA <span>ADMIN</span></span>
+  <div class="tr"><a class="bt" href="/">WEBSITE</a><button class="bt" id="mn" hidden>← MENU</button></div>
+ </header>
+ <main>
+  <h2 class="pt" id="pt" hidden></h2>
+  <div id="hm"></div>
+  <div id="vo" hidden>
+   <div class="sg" id="sg"></div>
+   <div class="ch" id="ch"></div>
+   <input id="q" type="search" placeholder="Cari nama / layanan / catatan…">
+   <div id="ls"></div>
+  </div>
+  <div id="va" hidden></div>
+  <div id="vd" hidden></div>
+  <div id="vp" hidden></div>
+ </main>
+ <button class="bt p fab" id="add">+ PESANAN BARU</button>
+</div>
+
+<div id="md" class="md" hidden></div>
+<div id="ts" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var KEY="fv_orders_v1",PK="fv_pin",O=[],flt="all",qs="",mem=false;
+var $=function(s){return document.querySelector(s)};
+var ST={pending:"PENDING",proses:"DIPROSES",selesai:"SELESAI",batal:"DIBATALKAN"};
+var SV=[["ON Server SAMP — GM Inferno",15000],["ON Server SAMP — GM LRP",25000],["Add / Hapus Fitur (Script)",4000],["Pasang / Remove Mapping",3000],["Fix Bug Interior / Exterior",7000],["Pasang Bot UCP",7000],["Build Discord Server",10000],["Pasang BotJS",5000],["Setup Discord",5000],["Add Bot Bawaan Discord",2000],["Lainnya (custom)",0]];
+function esc(x){return String(x==null?"":x).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function rp(n){return"Rp "+Number(n||0).toLocaleString("id-ID")}
+function toast(m,e){var d=document.createElement("div");d.className="to"+(e?" er":"");d.textContent=m;$("#ts").appendChild(d);setTimeout(function(){d.remove()},3000)}
+function load(){try{O=JSON.parse(localStorage.getItem(KEY)||"[]");if(!Array.isArray(O))O=[]}catch(e){O=[];mem=true}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(O));return true}catch(e){toast("Penyimpanan browser tidak tersedia. Jangan pakai mode private.",1);return false}}
+function openM(h){var m=$("#md");m.innerHTML='<div class="card mb">'+h+'</div>';m.hidden=false}
+function closeM(){var m=$("#md");m.hidden=true;m.innerHTML=""}
+$("#md").addEventListener("click",function(e){if(e.target.id==="md"||e.target.closest("[data-x]"))closeM()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeM()});
+
+/* ---------- render ---------- */
+function render(){
+ var c={pending:0,proses:0,selesai:0,batal:0},inc=0,pot=0;
+ O.forEach(function(o){c[o.status]++;if(o.status==="selesai")inc+=+o.price||0;if(o.status==="pending"||o.status==="proses")pot+=+o.price||0});
+ $("#sg").innerHTML=[["Pending",c.pending],["Diproses",c.proses],["Selesai",c.selesai],["Total pesanan",O.length]].map(function(x){return'<div class="card st"><small>'+x[0]+'</small><b>'+x[1]+'</b></div>'}).join("")+'<div class="card st w"><small>Pendapatan (selesai)</small><b>'+rp(inc)+'</b></div><div class="card st w"><small>Belum selesai (pending + diproses)</small><b>'+rp(pot)+'</b></div>';
+ $("#ch").innerHTML=[["all","Semua",O.length]].concat(Object.keys(ST).map(function(k){return[k,ST[k],c[k]]})).map(function(x){return'<button class="chip'+(flt===x[0]?" on":"")+'" data-a="f" data-v="'+x[0]+'">'+x[1]+' ('+x[2]+')</button>'}).join("");
+ var s=qs.toLowerCase(),l=O.filter(function(o){return(flt==="all"||o.status===flt)&&(!s||(o.name+" "+o.service+" "+(o.note||"")).toLowerCase().indexOf(s)>-1)}).sort(function(a,b){return b.at-a.at});
+ $("#ls").innerHTML=l.length?l.map(function(o){
+  return'<div class="it"><div class="top"><div><b>'+esc(o.name)+'</b><div class="sub">'+esc(o.service)+'</div></div><div class="pr">'+rp(o.price)+'</div></div>'+(o.note?'<p class="nt">'+esc(o.note)+'</p>':"")+'<div class="sub" style="margin-top:8px">'+new Date(o.at).toLocaleString("id-ID",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"})+'</div><div class="sts">'+Object.keys(ST).map(function(k){return'<button class="sb'+(o.status===k?" on":"")+(k==="batal"?" x":"")+'" data-a="s" data-id="'+o.id+'" data-v="'+k+'">'+ST[k]+'</button>'}).join("")+'</div><div class="ac"><button class="bt" data-a="e" data-id="'+o.id+'">EDIT</button><button class="bt d" data-a="d" data-id="'+o.id+'">HAPUS</button></div></div>'
+ }).join(""):'<div class="em">'+(O.length?"Tidak ada pesanan yang cocok.":"Belum ada pesanan. Tekan “+ PESANAN BARU” untuk mulai mencatat.")+'</div>'
+}
+
+/* ---------- form pesanan ---------- */
+function form(o){
+ var v=o||{status:"pending",service:SV[0][0],price:SV[0][1]};
+ openM('<h3>'+(o?"Edit":"Tambah")+' Pesanan</h3><form id="fm"><label>Nama / Discord pembeli</label><input name="name" value="'+esc(v.name)+'" required maxlength="80"><label>Layanan</label><select name="service">'+SV.map(function(s){return'<option'+(s[0]===v.service?" selected":"")+'>'+esc(s[0])+'</option>'}).join("")+'</select><label>Harga (Rp)</label><input name="price" type="number" min="0" step="1" inputmode="numeric" value="'+(v.price!=null?v.price:"")+'"><label>Status</label><select name="status">'+Object.keys(ST).map(function(k){return'<option value="'+k+'"'+(v.status===k?" selected":"")+'>'+ST[k]+'</option>'}).join("")+'</select><label>Catatan</label><textarea name="note" maxlength="400">'+esc(v.note)+'</textarea><div class="ar"><button type="button" class="bt" data-x>BATAL</button><button class="bt p">SIMPAN</button></div></form>');
+ var f=$("#fm");
+ f.elements.service.onchange=function(){var s=SV.filter(function(x){return x[0]===f.elements.service.value})[0];if(s&&s[1])f.elements.price.value=s[1]};
+ f.onsubmit=function(ev){
+  ev.preventDefault();var e=f.elements,n=e.name.value.trim();if(!n){toast("Nama pembeli wajib diisi",1);return}
+  var d={name:n,service:e.service.value,price:Math.max(0,Math.round(Number(e.price.value)||0)),status:e.status.value,note:e.note.value.trim()};
+  if(o)Object.assign(o,d);else O.push(Object.assign({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),at:Date.now()},d));
+  if(save()){closeM();render();toast(o?"Perubahan disimpan":"Pesanan ditambahkan")}
+ }
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click",function(e){
+ var b=e.target.closest("[data-a]");if(!b)return;
+ var a=b.dataset.a,o=O.filter(function(x){return x.id===b.dataset.id})[0];
+ if(a==="f"){flt=b.dataset.v;render()}
+ else if(a==="s"&&o){o.status=b.dataset.v;if(save()){render();toast("Status: "+ST[o.status])}}
+ else if(a==="e"&&o)form(o);
+ else if(a==="d"&&o){openM('<h3>Hapus pesanan?</h3><p class="sub" style="margin-top:10px">Pesanan “'+esc(o.name)+'” akan dihapus permanen.</p><div class="ar"><button class="bt" data-x>BATAL</button><button class="bt d" id="ok">YA, HAPUS</button></div>');$("#ok").onclick=function(){O=O.filter(function(x){return x!==o});if(save()){closeM();render();toast("Pesanan dihapus")}}}
+});
+$("#add").onclick=function(){form()};
+$("#q").oninput=function(){qs=this.value.trim();render()};
+
+/* ---------- menu: backup, csv, pin ---------- */
+function copy(t,ok){
+ function fb(){openM('<h3>Salin manual</h3><textarea id="cp" style="min-height:160px" readonly>'+esc(t)+'</textarea><div class="ar"><button class="bt p" data-x>TUTUP</button></div>');var x=$("#cp");x.focus();x.select()}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast(ok)},fb);else fb()
+}
+function hash(p){
+ var s="fv:"+p;
+ if(window.crypto&&crypto.subtle&&window.TextEncoder)return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return("0"+x.toString(16)).slice(-2)}).join("")});
+ var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return Promise.resolve("d"+h)
+}
+function hasPin(){try{return!!localStorage.getItem(PK)}catch(e){return false}}
+function menu(){
+ openM('<h3>Menu</h3><button class="bt w" data-m="bk">SALIN BACKUP DATA</button><button class="bt w" data-m="rs">PULIHKAN DARI BACKUP</button><button class="bt w" data-m="csv">UNDUH CSV</button><button class="bt w" data-m="pin">'+(hasPin()?"UBAH / HAPUS PIN":"ATUR PIN KUNCI")+'</button><button class="bt d w" data-m="clr">HAPUS SEMUA PESANAN</button><p class="sub" style="margin-top:16px">Data tersimpan di browser perangkat ini saja. Lakukan backup secara berkala.</p><div class="ar"><button class="bt p" data-x>TUTUP</button></div>')
+}
+$("#mn").onclick=function(){go("h")};
+document.addEventListener("click",function(e){
+ var b=e.target.closest("[data-m]");if(!b)return;var m=b.dataset.m;
+ if(m==="bk"){closeM();copy(JSON.stringify(O),"Backup disalin. Simpan di catatan / chat.")}
+ else if(m==="rs"){openM('<h3>Pulihkan backup</h3><p class="sub">Tempel teks backup. Data saat ini akan diganti.</p><textarea id="rt" style="min-height:140px;margin-top:10px" placeholder="[{...}]"></textarea><div class="ar"><button class="bt" data-x>BATAL</button><button class="bt p" id="ro">PULIHKAN</button></div>');
+  $("#ro").onclick=function(){try{var a=JSON.parse($("#rt").value);if(!Array.isArray(a)||a.some(function(x){return!x||typeof x.name!=="string"||!ST[x.status]}))throw 0;O=a.map(function(x){return{id:String(x.id||Date.now().toString(36)+Math.random().toString(36).slice(2,6)),at:+x.at||Date.now(),name:x.name.slice(0,80),service:String(x.service||"").slice(0,120),price:Math.max(0,+x.price||0),status:x.status,note:String(x.note||"").slice(0,400)}});if(save()){closeM();render();toast("Data dipulihkan")}}catch(e){toast("Format backup tidak valid",1)}}}
+ else if(m==="csv"){var rows=[["Tanggal","Nama","Layanan","Harga","Status","Catatan"]].concat(O.map(function(o){return[new Date(o.at).toISOString(),o.name,o.service,o.price,ST[o.status],o.note||""]}));var csv=rows.map(function(r){return r.map(function(c){return'"'+String(c).replace(/"/g,'""')+'"'}).join(",")}).join("\n");var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"}));a.download="pesanan-favela.csv";document.body.appendChild(a);a.click();a.remove();closeM();toast("CSV diunduh")}
+ else if(m==="pin"){openM('<h3>PIN kunci</h3><p class="sub">PIN ini hanya mengunci tampilan panel di perangkat ini, bukan pengaman data tingkat tinggi.</p><label>PIN baru (4–8 angka)</label><input id="np" type="password" inputmode="numeric" maxlength="8"><div class="ar">'+(hasPin()?'<button class="bt d" id="dp">HAPUS PIN</button>':"")+'<button class="bt" data-x>BATAL</button><button class="bt p" id="sp">SIMPAN</button></div>');
+  $("#sp").onclick=function(){var p=$("#np").value;if(!/^\d{4,8}$/.test(p)){toast("PIN harus 4–8 angka",1);return}hash(p).then(function(h){try{localStorage.setItem(PK,h);closeM();toast("PIN disimpan");if(!$("#vp").hidden)setView()}catch(e){toast("Gagal menyimpan PIN",1)}})};
+  var dp=$("#dp");if(dp)dp.onclick=function(){try{localStorage.removeItem(PK)}catch(e){}closeM();toast("PIN dihapus");if(!$("#vp").hidden)setView()}}
+ else if(m==="clr"){openM('<h3>Hapus semua pesanan?</h3><p class="sub" style="margin-top:10px">Semua data pesanan di perangkat ini akan hilang. Pastikan sudah backup.</p><div class="ar"><button class="bt" data-x>BATAL</button><button class="bt d" id="ok2">YA, HAPUS SEMUA</button></div>');$("#ok2").onclick=function(){O=[];if(save()){closeM();render();toast("Semua pesanan dihapus")}}}
+});
+
+/* ---------- pengumuman: dikirim ke GitHub, dibaca website ---------- */
+var GH={repo:"",branch:"main",token:""},AN=null;
+function ghLoad(){try{var g=JSON.parse(localStorage.getItem("fv_gh")||"{}");GH.repo=g.repo||"";GH.branch=g.branch||"main";GH.token=g.token||""}catch(e){}}
+function ghOk(){return/^[\w.-]+\/[\w.-]+$/.test(GH.repo)&&!!GH.token}
+function b64(x){return btoa(unescape(encodeURIComponent(x)))}
+function gh(path,opt){opt=opt||{};opt.headers={Authorization:"Bearer "+GH.token,Accept:"application/vnd.github+json"};return fetch("https://api.github.com/repos/"+GH.repo+path,opt)}
+function ghTest(){return gh("").then(function(r){if(!r.ok)throw new Error(r.status===404?"Repo tidak ditemukan / token tidak punya akses":"Token ditolak ("+r.status+")");return r.json()}).then(function(j){if(j.permissions&&!j.permissions.push)throw new Error("Token tidak punya izin tulis (Contents: Read and write)");return true})}
+function ghSha(){return gh("/contents/announcement.json?ref="+encodeURIComponent(GH.branch)).then(function(r){if(r.status===404)return null;if(!r.ok)throw new Error("GitHub error "+r.status);return r.json().then(function(j){return j.sha})})}
+function publish(items){
+ return ghSha().then(function(sha){var b={message:"Update pengumuman (admin panel)",content:b64(JSON.stringify({items:items},null,1)),branch:GH.branch};if(sha)b.sha=sha;return gh("/contents/announcement.json",{method:"PUT",body:JSON.stringify(b)})}).then(function(r){if(!r.ok)return r.json().catch(function(){return{}}).then(function(j){throw new Error(j.message||"Gagal mengirim ("+r.status+")")})})
+}
+function pad(n){return("0"+n).slice(-2)}
+function fmt(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+"T"+pad(d.getHours())+":"+pad(d.getMinutes())}
+function annLoad(){fetch("announcement.json?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(function(j){AN=(j&&j.items&&j.items[0])||null;annView()})}
+function annView(){
+ var a=AN||{on:true,text:{},start:"",end:"",link:""},t=a.text||{},lg=[["en","English"],["ms","Melayu"],["es","Español"],["pt","Português"],["ru","Русский"]];
+ $("#va").innerHTML='<div class="card"><p class="sub">'+(ghOk()?"GitHub terhubung: <b>"+esc(GH.repo)+"</b>":"GitHub belum terhubung")+' · <a href="#" data-g style="color:#fff">'+(ghOk()?"ubah":"hubungkan")+'</a></p><form id="af"><label class="ck"><input type="checkbox" name="on"'+(a.on?" checked":"")+'> Aktifkan pengumuman</label><label>Teks pengumuman (Indonesia)</label><textarea name="t_id" maxlength="200">'+esc(t.id)+'</textarea><details style="margin-top:10px"><summary class="sub" style="cursor:pointer">Terjemahan (opsional)</summary>'+lg.map(function(l){return'<label>'+l[1]+'</label><textarea name="t_'+l[0]+'" maxlength="200">'+esc(t[l[0]])+'</textarea>'}).join("")+'</details><label>Mulai tayang (WIB)</label><input name="start" type="datetime-local" value="'+esc(a.start)+'"><label>Berakhir (WIB, kosongkan = tanpa batas)</label><input name="end" type="datetime-local" value="'+esc(a.end)+'"><div class="sts" style="margin-top:10px"><button type="button" class="sb" data-p="0">Mulai sekarang</button>'+[1,3,7,30].map(function(n){return'<button type="button" class="sb" data-p="'+n+'">+'+n+' hari</button>'}).join("")+'</div><label>Link (opsional, https://)</label><input name="link" type="url" value="'+esc(a.link)+'" placeholder="https://discord.gg/…"><label class="ck"><input type="checkbox" name="fresh" checked> Munculkan lagi untuk pengunjung yang sudah menutupnya</label><div class="ar"><button type="button" class="bt d" id="aoff">NONAKTIFKAN</button><button class="bt p">PUBLIKASIKAN</button></div></form><p class="sub" style="margin-top:14px">Setelah dipublikasikan, website ikut berubah dalam ±1 menit (menunggu Vercel selesai deploy).</p></div>';
+ $("#af").onsubmit=function(ev){ev.preventDefault();annSend(false)};
+ $("#aoff").onclick=function(){annSend(true)}
+}
+$("#va").addEventListener("click",function(e){
+ if(e.target.closest("[data-g]")){e.preventDefault();ghModal();return}
+ var b=e.target.closest("[data-p]");if(!b)return;
+ var f=$("#af").elements,n=+b.dataset.p,now=new Date();
+ if(n===0||!f.start.value)f.start.value=fmt(now);
+ if(n>0)f.end.value=fmt(new Date(now.getTime()+n*86400000))
+});
+function annSend(off){
+ if(!ghOk()){ghModal();return}
+ var f=$("#af").elements,t={};
+ ["id","en","ms","es","pt","ru"].forEach(function(l){var v=f["t_"+l].value.trim();if(v)t[l]=v});
+ if(!off&&f.on.checked&&!t.id){toast("Teks Indonesia wajib diisi",1);return}
+ if(!t.id)t.id="(nonaktif)";
+ var it={on:off?false:f.on.checked,id:(f.fresh.checked||!AN||!AN.id)?"a"+Date.now().toString(36):AN.id,start:f.start.value,end:f.end.value,text:t,link:f.link.value.trim()};
+ if(it.link&&!/^https:\/\//.test(it.link)){toast("Link harus diawali https://",1);return}
+ if(it.start&&it.end&&it.end<=it.start){toast("Waktu berakhir harus setelah waktu mulai",1);return}
+ toast("Mengirim…");
+ publish([it]).then(function(){AN=it;toast("Terkirim! Website update ±1 menit");annView()}).catch(function(er){toast(er.message||"Gagal mengirim",1)})
+}
+function ghModal(){
+ openM('<h3>Hubungkan GitHub</h3><p class="sub" style="margin-top:8px">Buat token di GitHub: Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token. Pilih <b>hanya repo website ini</b>, lalu Repository permissions → <b>Contents: Read and write</b>.</p><label>Repo (pemilik/nama)</label><input id="gr" value="'+esc(GH.repo)+'" placeholder="usernamekamu/nama-repo" autocapitalize="off"><label>Branch</label><input id="gb" value="'+esc(GH.branch)+'" autocapitalize="off"><label>Token</label><input id="gt" type="password" autocomplete="off" value="'+esc(GH.token)+'" placeholder="github_pat_…"><p class="sub" style="margin-top:10px">Token hanya disimpan di browser perangkat ini. Jangan dibagikan ke siapa pun.</p><div class="ar"><button class="bt d" id="gx">PUTUSKAN</button><button class="bt" data-x>BATAL</button><button class="bt p" id="gs">SIMPAN &amp; TES</button></div>');
+ $("#gs").onclick=function(){
+  var r=$("#gr").value.trim(),b=$("#gb").value.trim()||"main",t=$("#gt").value.trim();
+  if(!/^[\w.-]+\/[\w.-]+$/.test(r)||!t){toast("Isi repo (pemilik/nama) dan token",1);return}
+  try{localStorage.setItem("fv_gh",JSON.stringify({repo:r,branch:b,token:t}))}catch(e){toast("Penyimpanan browser tidak tersedia",1);return}
+  ghLoad();toast("Menguji koneksi…");
+  ghTest().then(function(){closeM();toast("Terhubung ke GitHub");if(!$("#va").hidden)annView();if(!$("#vp").hidden)setView()}).catch(function(er){toast(er.message||"Gagal terhubung",1)})
+ };
+ $("#gx").onclick=function(){try{localStorage.removeItem("fv_gh")}catch(e){}GH={repo:"",branch:"main",token:""};closeM();toast("GitHub diputuskan");if(!$("#va").hidden)annView();if(!$("#vp").hidden)setView()}
+}
+
+/* ---------- navigasi menu utama ---------- */
+function svg(p){return'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+p+'"/></svg>'}
+function go(v){
+ var ids={h:"#hm",o:"#vo",a:"#va",d:"#vd",p:"#vp"},T={o:"Pesanan",a:"Pengumuman",d:"Backup & Data",p:"Pengaturan"};
+ Object.keys(ids).forEach(function(k){$(ids[k]).hidden=k!==v});
+ $("#add").hidden=v!=="o";$("#mn").hidden=v==="h";$("#pt").hidden=v==="h";$("#pt").textContent=T[v]||"";
+ if(v==="h")home();else if(v==="o")render();else if(v==="a")annLoad();else if(v==="d")dataView();else if(v==="p")setView();
+ window.scrollTo(0,0)
+}
+function home(){
+ var p=O.filter(function(x){return x.status==="pending"}).length,r=O.filter(function(x){return x.status==="proses"}).length;
+ var it=[["o","M9 5h10M9 12h10M9 19h10M4 5h.01M4 12h.01M4 19h.01","PESANAN",p+" pending · "+r+" diproses",""],["a","M4 4h16v12H8l-4 4z","PENGUMUMAN","Memuat…",' id="ms"'],["d","M12 3v12M7 10l5 5 5-5M5 21h14","BACKUP & DATA","Backup, pulihkan, CSV",""],["p","M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M14 4v4M8 10v4M16 16v4","PENGATURAN","GitHub & PIN kunci",""]];
+ $("#hm").innerHTML='<div class="mg">'+it.map(function(i){return'<button class="mc" data-n="'+i[0]+'">'+svg(i[1])+'<b>'+i[2].replace("&","&amp;")+'</b><small'+i[4]+'>'+i[3].replace("&","&amp;")+'</small></button>'}).join("")+'</div>';
+ fetch("announcement.json?"+Date.now(),{cache:"no-store"}).then(function(x){return x.ok?x.json():null}).catch(function(){return null}).then(function(j){
+  var m=$("#ms");if(!m)return;var a=j&&j.items&&j.items[0],n=Date.now(),t="Belum ada pengumuman";
+  if(a){var s=a.start?Date.parse(a.start+"+07:00"):0,e=a.end?Date.parse(a.end+"+07:00"):Infinity;t=!a.on?"Tidak aktif":n<s?"Terjadwal":n>=e?"Sudah berakhir":"Sedang tayang"}
+  m.textContent=t
+ })
+}
+function dataView(){$("#vd").innerHTML='<div class="card"><button class="bt w" data-m="bk" style="margin-top:0">SALIN BACKUP DATA</button><button class="bt w" data-m="rs">PULIHKAN DARI BACKUP</button><button class="bt w" data-m="csv">UNDUH CSV</button><button class="bt d w" data-m="clr">HAPUS SEMUA PESANAN</button><p class="sub" style="margin-top:14px">Data pesanan tersimpan di browser perangkat ini saja. Lakukan backup secara berkala.</p></div>'}
+function setView(){
+ $("#vp").innerHTML='<div class="card"><h3>Hubungan ke website (GitHub)</h3><p class="sub" style="margin:8px 0 6px">'+(ghOk()?"Terhubung ke <b>"+esc(GH.repo)+"</b>.":"Belum terhubung. Diperlukan agar pengumuman bisa tampil di website.")+'</p><button class="bt w" id="gm">'+(ghOk()?"UBAH / PUTUSKAN":"HUBUNGKAN GITHUB")+'</button></div><div class="card" style="margin-top:12px"><h3>PIN kunci</h3><p class="sub" style="margin:8px 0 6px">'+(hasPin()?"PIN aktif.":"PIN belum diatur.")+' Mengunci tampilan panel di perangkat ini.</p><button class="bt w" data-m="pin">'+(hasPin()?"UBAH / HAPUS PIN":"ATUR PIN")+'</button></div>';
+ $("#gm").onclick=ghModal
+}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-n]");if(b)go(b.dataset.n)});
+
+/* ---------- start ---------- */
+function start(){load();ghLoad();$("#lock").hidden=true;$("#app").hidden=false;render();go("h");if(mem)toast("Penyimpanan browser tidak tersedia",1)}
+if(hasPin()){
+ $("#lock").hidden=false;
+ $("#lf").onsubmit=function(ev){ev.preventDefault();hash($("#lp").value).then(function(h){var ok=false;try{ok=localStorage.getItem(PK)===h}catch(e){}if(ok)start();else{$("#le").textContent="PIN salah.";$("#lp").value=""}})}
+}else start();
+})();
+</script>
+</body>
+</html>
